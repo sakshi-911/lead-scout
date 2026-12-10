@@ -7,7 +7,8 @@ results: one CSV per query, plus a merged, deduplicated `all_leads.csv`.
 I built it to find retail shops for [StoreMitr](https://storemitr.com)'s sales outreach. On my machine it ran
 907 queries over 59 runs and turned 13,437 raw results into **9,124 unique leads**.
 
-**Live demo:** _link coming soon_. It searches a fake shop directory that is built into the app, never real
+**Live demo: [lead-scout-ig2v.onrender.com](https://lead-scout-ig2v.onrender.com)** (free server: the first visit after
+15 idle minutes takes about a minute to wake up). It searches a fake shop directory that is built into the app, never real
 websites, so the public link can't be used to scrape anyone. Try a request with the word `captcha` in it to watch the
 block guard switch a site off.
 
