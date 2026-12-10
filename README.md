@@ -5,7 +5,7 @@ of search queries for you to review. A Selenium browser then runs each query on 
 results: one CSV per query, plus a merged, deduplicated `all_leads.csv`.
 
 I built it to find retail shops for [StoreMitr](https://storemitr.com)'s sales outreach. On my machine it ran
-907 queries over 59 runs and turned 13,437 raw results into **9,124 unique leads**.
+532 searches across 34 cities, read 18,229 listings and kept **9,124 unique leads**.
 
 **Live demo: [lead-scout-ig2v.onrender.com](https://lead-scout-ig2v.onrender.com)** (free server: the first visit after
 15 idle minutes takes about a minute to wake up). It searches a fake shop directory that is built into the app, never real
