@@ -1,0 +1,41 @@
+# Settings for the public demo (Docker image / Hugging Face Space).
+# It only ever searches the fake shop directory built into this app, which the server starts itself,
+# so a public link cannot be used to scrape real websites.
+
+demo:
+  max_queries: 10              # per run
+  max_runs: 30                 # older finished runs are deleted beyond this
+  mock_port: 8765
+
+sources:
+  test_site:
+    label: "Demo shop directory (fake shops, built into this app)"
+    type: selector
+    default: true
+    verified: true
+    url_template: "http://127.0.0.1:8765/search?q={q}"
+    max_pages: 1
+    selectors:
+      card: ".listing"
+      name: ".name"
+      category: ".cat"
+      address: ".addr"
+      phone: ".phone"
+      website: "a.site"
+
+pacing:                        # the fake site can go fast
+  min_delay_s: 1
+  max_delay_s: 2
+  daily_page_cap: 3000
+
+browser:
+  profile_dir: /tmp/leadscout/browser-profile
+  headless: true
+
+storage:
+  db_path: /tmp/leadscout/leads.db
+  runs_dir: /tmp/leadscout/runs
+
+server:
+  host: 0.0.0.0
+  port: 7860

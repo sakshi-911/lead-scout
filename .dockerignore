@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+browser-profile
+data
+runs
+config.yaml
+*.pdf
+prompts.txt
+leadscout/sources/google_maps.py
+tests/test_google_maps.py
+.DS_Store

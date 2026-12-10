@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+config.yaml
+data/
+runs/
+browser-profile/
+.DS_Store
+prompts.txt
+*.pdf
+# kept on my own machine only
+leadscout/sources/google_maps.py
+tests/test_google_maps.py

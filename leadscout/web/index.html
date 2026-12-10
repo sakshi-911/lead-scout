@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead collector</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <button id="side-toggle" class="icon" aria-controls="sidebar" aria-expanded="true" aria-label="Hide sidebar" title="Show or hide the runs sidebar">☰</button>
+    <h1>Lead collector</h1>
+    <span class="muted" id="where">runs on this computer</span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Runs">
+      <div class="side-head">
+        <h2>Runs</h2>
+        <div class="actions">
+          <button id="new-run" class="primary">+ New run</button>
+          <button id="side-hide" class="icon" aria-label="Hide sidebar" title="Hide sidebar">«</button>
+        </div>
+      </div>
+      <button id="open-queue" class="navbtn" title="Runs waiting their turn, and the one running now">Queue <span id="queue-count" class="count" hidden></span></button>
+      <button id="open-cities" class="navbtn" title="See every Indian city with 100,000+ people and which ones you have scraped">City map</button>
+      <input type="search" id="run-search" placeholder="Search runs  ( / )" aria-label="Search runs" autocomplete="off">
+      <div id="run-count" class="muted side-count" aria-live="polite"></div>
+      <ul id="run-list" class="run-list"></ul>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

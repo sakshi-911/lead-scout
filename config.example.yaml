@@ -1,0 +1,42 @@
+# Copy to config.yaml.
+#
+# Each block under `sources` is one site. Run the fake one first:
+#   python -m leadscout.devtools.mock_site     (leave it running)
+# To add a real site, add a block here and set verified: true only after you
+# have watched it return correct rows on the live site. Unverified sites show
+# a warning in the dashboard.
+
+sources:
+  test_site:
+    label: "Test site (fake shops, no internet needed)"
+    type: selector
+    default: true
+    verified: true
+    url_template: "http://127.0.0.1:8765/search?q={q}"
+    max_pages: 1
+    selectors:                 # CSS selectors, found by right-click > Inspect
+      card: ".listing"
+      name: ".name"
+      category: ".cat"
+      address: ".addr"
+      phone: ".phone"
+      website: "a.site"
+      # next_page: "a.next"
+
+
+pacing:                        # seconds between pages. The fake test site can go faster.
+  min_delay_s: 8
+  max_delay_s: 25
+  daily_page_cap: 150
+
+browser:
+  profile_dir: ./browser-profile
+  headless: true               # set false to watch Chrome work
+
+storage:
+  db_path: ./data/leads.db
+  runs_dir: ./runs
+
+server:
+  host: 127.0.0.1
+  port: 5600
