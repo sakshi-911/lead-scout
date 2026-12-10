@@ -74,11 +74,11 @@ class DemoServerTests(unittest.TestCase):
     def test_demo_answers_any_host_caps_queries_and_never_calls_claude(self):
         app, ep = self.make_app("config.demo.yaml")
         self.assertEqual(status_for_host(app, "lead-scout.example.org"), 200)
-        self.assertEqual(ep["/api/sources:GET"]()["demo"], {"max_queries": 10})
+        self.assertEqual(ep["/api/sources:GET"]()["demo"], {"max_queries": 6})
         with mock.patch.object(server.querygen, "generate", side_effect=AssertionError("called Claude")):
             run = self.new_run(ep, "pharmacy", 100)
-        self.assertEqual(run["max_queries"], 10)
-        self.assertEqual(len(run["queries"]), 10)
+        self.assertEqual(run["max_queries"], 6)
+        self.assertEqual(len(run["queries"]), 6)
 
     def test_demo_keeps_only_the_newest_runs(self):
         _, ep = self.make_app("config.demo.yaml", max_runs=3)

@@ -423,7 +423,8 @@ def main() -> None:
     import uvicorn
     cfg = config.load()
     srv = cfg.get("server", {})
-    uvicorn.run(create_app(), host=srv.get("host", "127.0.0.1"), port=int(srv.get("port", 5600)), log_level="warning")
+    port = int(os.environ.get("PORT") or srv.get("port", 5600))  # hosts like Render pass the port in $PORT
+    uvicorn.run(create_app(), host=srv.get("host", "127.0.0.1"), port=port, log_level="warning")
 
 
 if __name__ == "__main__":

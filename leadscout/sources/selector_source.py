@@ -14,6 +14,21 @@ from selenium.webdriver.common.by import By
 from ..models import Lead
 from .base import Source
 
+# Read every card on the page in one WebDriver call. Asking for each field separately costs one round trip per
+# field per card (about 40 per page), which is most of a page's time on a small server.
+READ_CARDS_JS = """
+const [cardCss, fields] = arguments;
+return Array.from(document.querySelectorAll(cardCss), (card) => {
+  const row = {};
+  for (const [key, css, attr] of fields) {
+    const el = card.querySelector(css);
+    row[key] = !el ? "" : attr ? (el[attr] || el.getAttribute(attr) || "") : (el.innerText || "");
+  }
+  return row;
+});
+"""
+FIELDS = (("name", None), ("category", None), ("address", None), ("city", None), ("phone", None), ("website", "href"))
+
 
 class SelectorSource(Source):
     def __init__(self, cfg: dict):
@@ -26,10 +41,12 @@ class SelectorSource(Source):
         return self.url_template.format(q=quote_plus(query))
 
     def extract(self, driver, query: str) -> list[Lead]:
+        fields = [[key, self.sel[key], attr] for key, attr in FIELDS if self.sel.get(key)]
         leads: list[Lead] = []
         for page in range(self.max_pages):
-            for card in driver.find_elements(By.CSS_SELECTOR, self.sel["card"]):
-                lead = self._parse_card(card, query, driver.current_url)
+            url = driver.current_url
+            for row in driver.execute_script(READ_CARDS_JS, self.sel["card"], fields):
+                lead = self._lead(row, url)
                 if lead:
                     leads.append(lead)
             if not self._next_page(driver):
@@ -37,38 +54,13 @@ class SelectorSource(Source):
             time.sleep(random.uniform(2, 5))
         return leads
 
-    def _parse_card(self, card, query: str, url: str) -> Lead | None:
-        name = self._text(card, "name")
+    def _lead(self, row: dict, url: str) -> Lead | None:
+        name = (row.get("name") or "").strip()
         if not name:
             return None
-        return Lead(
-            name=name,
-            category=self._text(card, "category"),
-            address=self._text(card, "address"),
-            city=self._text(card, "city"),
-            phone=self._text(card, "phone"),
-            website=self._attr(card, "website", "href"),
-            source=self.name,
-            source_url=url,
-        )
-
-    def _text(self, root, field: str) -> str:
-        css = self.sel.get(field)
-        if not css:
-            return ""
-        try:
-            return root.find_element(By.CSS_SELECTOR, css).text.strip()
-        except NoSuchElementException:
-            return ""
-
-    def _attr(self, root, field: str, attr: str) -> str:
-        css = self.sel.get(field)
-        if not css:
-            return ""
-        try:
-            return (root.find_element(By.CSS_SELECTOR, css).get_attribute(attr) or "").strip()
-        except NoSuchElementException:
-            return ""
+        get = lambda key: (row.get(key) or "").strip()  # noqa: E731
+        return Lead(name=name, category=get("category"), address=get("address"), city=get("city"),
+                    phone=get("phone"), website=get("website"), source=self.name, source_url=url)
 
     def _next_page(self, driver) -> bool:
         css = self.sel.get("next_page")

@@ -3,7 +3,7 @@
 # so a public link cannot be used to scrape real websites.
 
 demo:
-  max_queries: 10              # per run
+  max_queries: 6               # per run, so a demo finishes in about a minute
   max_runs: 30                 # older finished runs are deleted beyond this
   mock_port: 8765
 
@@ -24,8 +24,8 @@ sources:
       website: "a.site"
 
 pacing:                        # the fake site can go fast
-  min_delay_s: 1
-  max_delay_s: 2
+  min_delay_s: 0.5
+  max_delay_s: 1
   daily_page_cap: 3000
 
 browser:

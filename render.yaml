@@ -1,0 +1,8 @@
+# One-click deploy of the public demo on Render's free plan (see the Deploy button in README.md).
+services:
+  - type: web
+    name: lead-scout
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/sources

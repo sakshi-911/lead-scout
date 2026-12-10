@@ -24,6 +24,10 @@ def make_driver(profile_dir: str | Path, headless: bool = False, language: str =
         opts.binary_location = os.environ["CHROME_BIN"]
         opts.add_argument("--no-sandbox")  # containers lack the kernel features Chrome's sandbox needs
         opts.add_argument("--disable-dev-shm-usage")  # /dev/shm is tiny in containers
+        for flag in ("--disable-gpu", "--disable-extensions", "--no-first-run", "--disable-sync", "--mute-audio",
+                     "--disable-background-networking", "--disable-default-apps", "--blink-settings=imagesEnabled=false",
+                     "--disable-features=Translate,MediaRouter,OptimizationHints"):
+            opts.add_argument(flag)  # less work for a small shared CPU
     service = Service(os.environ["CHROMEDRIVER"]) if os.environ.get("CHROMEDRIVER") else None
     driver = webdriver.Chrome(options=opts, service=service)
     driver.set_page_load_timeout(45)

@@ -32,6 +32,14 @@ Dashboard (browser)  ->  Server (FastAPI)  ->  Worker process (Selenium)  ->  SQ
 - **Queue and city map:** you can queue many runs, for example one per city from the built-in list of Indian cities
   with 100,000+ people. They run one after another.
 
+## Deploy your own demo
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/walkingshadow911/lead-scout)
+
+Render's free plan (0.1 CPU, 512 MB) is enough. Reading each page's listing cards in one WebDriver call, instead of
+one call per field, brought a query on that CPU from about 20 s down to 3 s. Free services sleep after 15 minutes
+idle, and the first visit after that takes about a minute.
+
 ## Run the demo with Docker
 
 ```bash
@@ -40,7 +48,7 @@ docker build -t lead-scout . && docker run -p 7860:7860 lead-scout
 ```
 
 The image includes headless Chromium and uses [`config.demo.yaml`](config.demo.yaml). It only searches the
-built-in fake site and writes queries from a template instead of calling Claude. It allows at most 10 queries per run
+built-in fake site and writes queries from a template instead of calling Claude. It allows at most 6 queries per run
 and keeps only the newest 30 runs.
 
 ## Run it locally
