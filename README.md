@@ -4,7 +4,7 @@ Describe what you want to find ("find me all pharmacies and grocery stores in Pa
 of search queries for you to review. A Selenium browser then runs each query on the sites you pick and saves the
 results: one CSV per query, plus a merged, deduplicated `all_leads.csv`.
 
-I built it to find retail shops for [StoreMitr](https://storemitr.com)'s sales outreach. On my machine it ran
+I built it to find local businesses for sales outreach. On my machine it ran
 532 searches across 34 cities, read 18,229 listings and kept **9,124 unique leads**.
 
 **Live demo: [lead-scout-ig2v.onrender.com](https://lead-scout-ig2v.onrender.com)** (free server: the first visit after
